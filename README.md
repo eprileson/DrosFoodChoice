@@ -21,24 +21,46 @@ OR alternatively, you can use the Kamiak Desktop On Demand and input:
 in the Custom modules setting to have all packages available for use in the R script.
 
 ## Input: Describe the starting input files
-The input files include:
-1. glm outputs for SNPs across the whole genome from multiple populations at multiple time points
+
+#### The input files to run the glm test for each snp across timepoints for all populations you will need:
+1. a metadata file with information about each population, replicate, and timepoint
+2. the allele frequency table imputed from a previous analysis
+3. Coverage information from genomic sequencing (i.e., read depth)
+
+#### The input files to run the candidate gene analysis
+1. Glm outputs from the first script
 2. A list of candidate genes that we hypothesize are changing at greater frequency than background genes
 3. A variant effect predictor file (VEP) containing detailed information relating SNPs to known genic loci in the D. melanogaster genome
 4. A .bed file providing additional genic information such as gene id 
 
 ## Usage: Include example commands and/or screenshots showing how the scripts are meant to be used and in what order. 
 
-
 ### Running each R script
+You will need to run the glm script first to generate the glm output file (or statistical output for each snp between populations at each timepoint). Then, you can run the candidate gene analysis r script.
+To run each R script, run it on the terminal after loading the r module using:
+``` Rscript --vanilla ~/"glm_Rscript.r" ```
+``` Rscript --vanilla ~/"candidate_gene.Rscript.r"```
 
-To run the R script, run it on the terminal after loading the r module using:
-``` Rscript --vanilla ~/"Rscript.r" ```
 OR
 Use RStudio with OnDemand
+
 OR 
+
 create a simple bash script file with the module load and rscript within it and run it through the SLURM scheduler using:
+
+*add screenshot of bash script here*
+
 ``` sbatch ~/"Rscript.sh" ```
 
 
 ## Output: Describe the final output files.
+
+#### GLM script output
+The glm script outputs one file, the glm contrast table; a txt file (contrasts of allele frequencies between timepoints for all populations)
+
+#### Candidate gene script output
+The candidate gene script outputs multiple results files from the hypergeometric overlap test and the wilcoxon rank sum tests.
+These results files include:
+    - text files for hypergeometric overlap tests for contrasts for candidate genes and all genes
+    - text files for mean, median, and percent significant p-values from the Wilcoxon rank sum tests
+    - table output of minimum p-values for each timepoint contrast for candidate and all genes
