@@ -1,8 +1,8 @@
 # Project directory for the Drosophila melanogaster food choice and overwintering project
-Repository contains scripts and information for the project including phenotypic and genomic analyses
+This repository contains scripts and information for the project including phenotypic and genomic analyses.
 
 ## Purpose
-In this project, we tested for phenotypic evolution across winter for fruit flies under two pairwise treatments: populations fed a plant-based food media or a yeast media, and separately, a choice treatment. 
+In this project, we tested for phenotypic evolution across winter for fruit flies under two pairwise treatments: populations assigned one of two food types or allowed to choose their food type. (Note: these phenotypic analyses are unrelated to the BIO 589 comptoolkit project)
 Given our findings of overwintering evolution, I also tested if candidate genes (potentially underlying overwinter adaptation) related to sensory detection of nutrients and behavioral choice are associated with late season generations such that we see strong allele frequency differences between early and late season time points. Ultimately, we wish to use this data as further evidence for one aspect of overwintering evolution in Drosophila melanogaster.
 Overall, the project tests how nutritional environment and behavioral choice affect overwintering success and investigates the genetic basis of this change.
 
@@ -19,24 +19,25 @@ Within each R script, you will need to install and load the following packages:
 
 OR alternatively, you can use the Kamiak Desktop On Demand and input:
 ``` conda-env/micro.r45 ```
-in the Custom modules setting to have all packages available for use in the R script.
+in the Custom modules setting to have all packages from the BIO589 CompToolkit Course modules available for use in the R script.
 
 ## Input: Describe the starting input files
 
 #### The input files to run the glm test for each snp across timepoints for all populations you will need:
-1. a metadata file with information about each population, replicate, and timepoint
-2. the allele frequency table imputed from a previous analysis
-3. Coverage information from genomic sequencing (i.e., read depth)
+1. - ```/GHE.meta.csv ```- A metadata file with information about each population, replicate, and timepoint
+2. ``` /freq.table``` The allele frequency table imputed from a previous analysis
+3. ``` /coverage. ```Coverage information from genomic sequencing (i.e., read depth)
 
 #### The input files to run the candidate gene analysis
-1. Glm outputs from the first script
-2. A list of candidate genes that we hypothesize are changing at greater frequency than background genes
+1. ```/glm.tpt.csv``` Glm outputs from the first script
+2. ```cand_gene.txt``` A list of candidate genes that we hypothesize are changing at greater frequency than background genes
 3. A variant effect predictor file (VEP) containing detailed information relating SNPs to known genic loci in the D. melanogaster genome
 4. A .bed file providing additional genic information such as gene id 
 
 ## Usage: Include example commands and/or screenshots showing how the scripts are meant to be used and in what order. 
 
 ### Running each R script
+The scripts are located in the ```/scripts``` directory
 You will need to run the glm script first to generate the glm output file (or statistical output for each snp between populations at each timepoint). Then, you can run the candidate gene analysis r script.
 To run each R script, run it on the terminal after loading the r module using:
 ``` Rscript --vanilla ~/"glm_Rscript.r" ```
