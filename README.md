@@ -2,8 +2,8 @@
 This repository contains scripts and information for the project including phenotypic and genomic analyses.
 
 ## Purpose
-In this project, we tested for phenotypic evolution across winter for fruit flies under two pairwise treatments: populations assigned one of two food types or allowed to choose their food type. (Note: these phenotypic analyses are unrelated to the BIO 589 comptoolkit project).
-Given our findings of overwintering evolution, I also tested if candidate genes (potentially underlying overwinter adaptation) related to sensory detection of nutrients and behavioral choice are associated with late season generations such that we see strong allele frequency differences between early and late season time points. Ultimately, we wish to use this data as further evidence for one aspect of overwintering evolution in Drosophila melanogaster.
+In this project, we tested for phenotypic evolution across winter for fruit flies under two pairwise treatments: populations assigned one of two food types or allowed to choose their food type. (*Note: these phenotypic analyses are unrelated to the BIO 589 comptoolkit project*).
+Given our findings of overwintering evolution, I also tested if candidate genes (potentially underlying overwinter adaptation), related to sensory detection of nutrients and behavioral choice, are associated with late season generations such that we see strong allele frequency differences between early and late season time points. Ultimately, we wish to use this data as further evidence for one aspect of overwintering evolution in *Drosophila melanogaster*.
 Overall, the project tests how nutritional environment and behavioral choice affect overwintering success and investigates the genetic basis of this change.
 
 This repository contains the scripts needed to run both the phenotypic analyses as well as the directories of output files from the analysis. Input files are located outside the repository due to their large size.
@@ -25,7 +25,7 @@ OR alternatively, you can use the Kamiak Desktop On Demand and input:
 ``` conda-env/micro.r45 ```
 in the Custom modules setting to have these packages available from the BIO589 CompToolkit Course modules available for use in the R script.
 
-## Input: The input files are located within the /scripts directory
+## Input: The input files are located within the `/scripts` directory
     - Note: each of these files are a subset of the full file; they should still run correctly with the script. 
         
 #### The input files to run the glm test for each snp across timepoints for all populations you will need:
@@ -51,16 +51,17 @@ in the Custom modules setting to have these packages available from the BIO589 C
 ### Running each R script
 The scripts are located in the ```/scripts``` directory
 You will need to run the glm script first to generate the glm output file (or statistical output for each snp between populations at each timepoint). Then, you can run the candidate gene analysis r script.
-To run each R script, run it on the terminal after loading the r module using:
+#### Three ways to run the R scripts
+1. To run each R script, run it on the terminal after loading the r module using:
 ``` Rscript --vanilla ~/"glm_new.r" ```
 ``` Rscript --vanilla ~/"cand_gene_analysis.r"```
 
-OR
-Use RStudio with OnDemand
 
-OR 
+2. Use RStudio with OnDemand
 
-Use the simple bash script and run it through the SLURM scheduler using:
+ 
+
+3. Use the simple bash script and run it through the SLURM scheduler using:
 - For the glm script:
 ``` sbatch ~/"glm_r.sh" ```
 
