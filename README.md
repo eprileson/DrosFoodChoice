@@ -6,7 +6,7 @@ In this project, we tested for phenotypic evolution across winter for fruit flie
 Given our findings of overwintering evolution, I also tested if candidate genes (potentially underlying overwinter adaptation), related to sensory detection of nutrients and behavioral choice, are associated with late season generations such that we see strong allele frequency differences between early and late season time points. Ultimately, we wish to use this data as further evidence for one aspect of overwintering evolution in *Drosophila melanogaster*.
 Overall, the project tests how nutritional environment and behavioral choice affect overwintering success and investigates the genetic basis of this change.
 
-This repository contains the scripts needed to run both the phenotypic analyses as well as the directories of output files from the analysis. Input files are located outside the repository due to their large size.
+This repository contains the scripts needed to run both the phenotypic analyses as well as the directories of output files from the analysis. Complete input files are located outside the repository due to their large size. Instead, truncated input files to accommodate local and repo storage are included here.
 
 ## Repository directory ('what's in here')
 The `scripts` folder contains the code scripts as well as sample data files.
