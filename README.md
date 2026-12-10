@@ -39,7 +39,7 @@ in the Custom modules setting to have these packages available from the BIO589 C
 #### The input files to run the candidate gene analysis
 | File name | Brief description |
 |---|---|
-| 1. ```/glm.tpt.csv``` | Glm outputs from the first script
+| 1. ```glm.tpt.txt``` | Glm outputs from the first script
 | 2. ```cand_gene.txt``` | A list of candidate genes that we hypothesize are changing at greater frequency than background genes
 | 3. ``` vep_file.tsv ``` | A variant effect predictor file (VEP) containing detailed information relating SNPs to known genic loci in the D. melanogaster genome
 | 4. ```snp.gff.overlap.csv``` | A gff file providing additional genic information such as gene id
