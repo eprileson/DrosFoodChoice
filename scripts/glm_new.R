@@ -16,17 +16,15 @@ if (any(installed_packages == FALSE)) {
 invisible(lapply(packages, library, character.only = TRUE))
 
 ##setwd 
-# setwd('C:/Users/prile/Documents/WSU_PhD/RudmanLab/Projects/FoodChoice/FoodChoice/r')
-
 
 ## ------------ Data Prep & Filtering -------------- ##
 
 
 ## Loading meta data
-meta <- read.csv("GHE_meta.csv")
+meta <- read.csv("scripts/GHE_meta.csv")
 
 ## Loading allele frequency table 
-freq <- read.csv("af_table.csv")
+freq <- read.csv("scripts/af_table.csv")
 
 
 ## Formatting column names
@@ -37,7 +35,7 @@ names(freq)[2]="POS"
 
 
 ## Loading coverage information
-coverage <- read.table("read_depth.txt", header = TRUE, sep = "\t", check.names = FALSE)
+coverage <- read.table("read_depth.txt", header = TRUE, check.names = FALSE)
 
 ## Extracting position information
 cov_loci <- coverage[, 1:2]
@@ -111,7 +109,7 @@ coverage_filtered <- coverage[idx, ]  ##filtering coverage for matched sites
 coverage_filtered <- coverage_filtered[, -c(1:2)] ## removing position info again
 
 
-write.table(loci.info_filtered, file="full_filtered_loci_GHE.txt", sep="\t", quote=FALSE, row.names=FALSE)
+# write.table(loci.info_filtered, file="full_filtered_loci_GHE.txt", sep="\t", quote=FALSE, row.names=FALSE)
 
 
 
@@ -207,4 +205,4 @@ print(warnings())
 
 tptcontrast.GHE <- cbind(loci.info_filtered, tpt)
 
-write.table(tptcontrast.GHE, file="glm_tpt.txt", sep="\t", quote=FALSE, row.names=FALSE)
+write.table(tptcontrast.GHE, file="results/glm_tpt.txt", sep="\t", quote=FALSE, row.names=FALSE)

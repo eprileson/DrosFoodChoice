@@ -20,7 +20,7 @@ if (any(installed_packages == FALSE)) {
 invisible(lapply(packages, library, character.only = TRUE))
 
 ##setwd 
-setwd('/data/lab/rudman/Eric/Food_choice')
+#setwd('/data/lab/rudman/Eric/Food_choice')
 
 
 #################################
@@ -28,16 +28,16 @@ setwd('/data/lab/rudman/Eric/Food_choice')
 #################################
 
 ## Variant Effect Predictor (VEP) annotation file with appended FLYCADD scores
-vep <- read.table('vep_file.tsv', header = TRUE) 
+vep <- read.table('scripts/vep_file.tsv', header = TRUE) 
 
 ## More detailed gene information from gff
-snp.gff.overlap <- read.csv("snp.gff.overlap.csv", header=TRUE)
+snp.gff.overlap <- read.csv("scripts/snp.gff.overlap.csv", header=TRUE)
 head(snp.gff.overlap)
 
 ## Sample metadata table
-haf.meta <- read.csv("GHE_meta.csv")
+haf.meta <- read.csv("scripts/GHE_meta.csv")
 ## Hafpipe imputed allele frequency table
-haf.freq <- read.delim("af_table.csv", header=TRUE, sep = ",")
+haf.freq <- read.delim("scripts/af_table.csv", header=TRUE, sep = ",")
 head(haf.freq)
 ## Do a bit of reformatting for the frequency table header
 names(haf.freq) <- gsub("[.]af","",names(haf.freq))
@@ -46,8 +46,8 @@ names(haf.freq)[1]="CHROM"
 names(haf.freq)[2]="POS"
 
 ## Removing samples from other experiments
-haf.freq <- haf.freq[, 1:74] #removes Storage Effect and Spino experiments
-haf.freq <- haf.freq[, -c(3:5, 11:26, 30:34, 63:65)] #removes Greenhouse treatments
+haf.freq <- haf.freq[, 1:47] #removes Storage Effect and Spino experiments
+haf.freq <- haf.freq[, -c(3:5, 11:26, 30:34)] #removes Greenhouse treatments
 
 
 ## Filter meta data for founder samples "E", 
@@ -76,7 +76,7 @@ haf.meta.filt$tpt <- as.factor(haf.meta.filt$Time.Point)
 ### Load E time-point GLM contrast table ###
 ############################################
 
-glm.tpt <- na.omit(read.table("glm_tpt.txt", header=TRUE))
+glm.tpt <- na.omit(read.table("results/glm_tpt.txt", header=TRUE))
 
 head(glm.tpt)
 
@@ -385,16 +385,16 @@ for(contrast in 2:ncol(glm.tpt.fdr.food.missense.min)) {
 phyper_missense_foodCand_FDR01 <- cbind(contrast=colnames(glm.tpt.fdr.food.missense.min[,2:ncol(glm.tpt.fdr.food.missense.min)]),phyper_pval=phyper_missense_contrasts01,phyper_sig=phyper_missense_contrasts01 < 0.05,q_all,m_all,k_all,n_all)
 
 ## Save results table for foodsyn candidates vs GLM outliers (FDR < 0.05)
-write.table(phyper_foodCand_FDR05, file="rudflies_2025.phyper_allSNPs_foodCand_FDR05.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(phyper_foodCand_FDR05, file="results/rudflies_2025.phyper_allSNPs_foodCand_FDR05.txt", quote = FALSE, sep = "\t", row.names = F)
 
 ## Save results table for foodsyn candidates vs GLM outliers (FDR < 0.01)
-write.table(phyper_foodCand_FDR01, file="rudflies_2025.phyper_allSNPs_foodCand_FDR01.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(phyper_foodCand_FDR01, file="results/rudflies_2025.phyper_allSNPs_foodCand_FDR01.txt", quote = FALSE, sep = "\t", row.names = F)
 
 ## Save results table for foodsyn candidates vs GLM outliers (FDR < 0.05), missense only
-write.table(phyper_missense_foodCand_FDR05, file="rudflies_2025.phyper_missenseSNPs_foodCand_FDR05.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(phyper_missense_foodCand_FDR05, file="results/rudflies_2025.phyper_missenseSNPs_foodCand_FDR05.txt", quote = FALSE, sep = "\t", row.names = F)
 
 ## Save results table for foodsyn candidates vs GLM outliers (FDR < 0.01), missense only
-write.table(phyper_missense_foodCand_FDR01, file="rudflies_2025.phyper_missenseSNPs_foodCand_FDR01.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(phyper_missense_foodCand_FDR01, file="results/rudflies_2025.phyper_missenseSNPs_foodCand_FDR01.txt", quote = FALSE, sep = "\t", row.names = F)
 
 ### Which contrasts show significant overlap, prior to p-value correction
 
@@ -685,10 +685,10 @@ for(k in 1:1000) { #set number of iterations
 write.table(wilcox.p, file="rudflies_2025.glm.tpt.wilcox.p.txt", quote = FALSE, sep = "\t", row.names = F)
 
 # Median Wilcoxon rank sum p-values across iterations
-write.table(colMedians(as.matrix(wilcox.p)), file="rudflies_2025.glm.tpt.wilcox.p.medians.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(colMedians(as.matrix(wilcox.p)), file="results/rudflies_2025.glm.tpt.wilcox.p.medians.txt", quote = FALSE, sep = "\t", row.names = F)
 
 # Mean Wilcoxon rank sum p-values across iterations
-write.table(colMeans(as.matrix(wilcox.p)), file="rudflies_2025.glm.tpt.wilcox.p.means.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(colMeans(as.matrix(wilcox.p)), file="results/rudflies_2025.glm.tpt.wilcox.p.means.txt", quote = FALSE, sep = "\t", row.names = F)
 
 ## Calculate the percent of p-values significant at a raw p<0.05
 colMedians(as.matrix(wilcox.p))
@@ -701,7 +701,7 @@ for(l in 1:ncol(wilcox.p)) {
 cbind(contrast=names(wilcox.p),perc_sig=wilcox.contrast)
 
 # Save percent of significant Wilcoxon rank sum p-values across iterations
-write.table(cbind(contrast=names(wilcox.p),perc_sig=wilcox.contrast), file="rudflies_2025.glm.tpt.wilcox.p.percsig.txt", quote = FALSE, sep = "\t", row.names = F)
+write.table(cbind(contrast=names(wilcox.p),perc_sig=wilcox.contrast), file="results/rudflies_2025.glm.tpt.wilcox.p.percsig.txt", quote = FALSE, sep = "\t", row.names = F)
 
 
 #########
