@@ -69,7 +69,7 @@ You will need to run the glm script first to generate the glm output file (or st
 ``` sbatch ~/"cand_gene_r.sh ```
 
 
-## Output: Describe the final output files.
+## Output: 
 
 ### GLM script output
 The glm script outputs one file, the glm contrast table ```results/"glm_tpt.txt" ```
@@ -92,3 +92,6 @@ These results files include:
 |```rudflies_2025.glm.tpt.wilcox.p.medians.txt``` | Wilcoxon rank sum tests median p-value output per timepoint contrast
 |```rudflies_2025.glm.tpt.wilcox.p.percsig.txt``` | Wilcoxon rank sum tests total percent significant p-values per timepoint contrast
     - table output of minimum p-values for each timepoint contrast for candidate and all genes
+
+### Contributors
+Eric Prileson, Josh Faber-Hammond, Lana Daniels, Brynne Ruotsalainen, Seth Rudman
