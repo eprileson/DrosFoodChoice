@@ -8,6 +8,10 @@ Overall, the project tests how nutritional environment and behavioral choice aff
 
 This repository contains the scripts needed to run both the phenotypic analyses as well as the directories of output files from the analysis. Input files are located outside the repository due to their large size.
 
+## Repository directory ('what's in here')
+The `scripts` folder contains the code scripts as well as sample data files.
+The `results` folder contains the output files from running each analysis.
+
 ## Setup (the setup below is just for the candidate gene analysis)
 
 Required modules: You will need to load the latest version of R found on the hpc: 4.5.3
@@ -25,17 +29,22 @@ in the Custom modules setting to have these packages available from the BIO589 C
     - Note: each of these files are a subset of the full file; they should still run correctly with the script. 
         
 #### The input files to run the glm test for each snp across timepoints for all populations you will need:
-1. ```/GHE.meta.csv ```- A metadata file with information about each population, replicate, and timepoint
-2. ``` /af_table.csv``` The allele frequency table imputed from a previous analysis
-3. ``` /read_depth.txt ``` Coverage information from genomic sequencing (i.e., read depth)
+| File name | Brief description |
+|---|---|
+| 1. ```/GHE.meta.csv ``` | A metadata file with information about each population, replicate, and timepoint
+| 2. ``` /af_table.csv``` | The allele frequency table imputed from a previous analysis
+| 3. ``` /read_depth.txt ``` | Coverage information from genomic sequencing (i.e., read depth)
+
 
 #### The input files to run the candidate gene analysis
-1. ```/glm.tpt.csv``` Glm outputs from the first script
-2. ```cand_gene.txt``` A list of candidate genes that we hypothesize are changing at greater frequency than background genes
-3. ``` vep_file.tsv ```A variant effect predictor file (VEP) containing detailed information relating SNPs to known genic loci in the D. melanogaster genome
-4. ``` snp.gff.overlap.csv ``` A gff file providing additional genic information such as gene id
-5. ```/GHE.meta.csv ```- A metadata file with information about each population, replicate, and timepoint
-6. ``` /af_table.csv``` The allele frequency table imputed from a previous analysis
+| File name | Brief description |
+|---|---|
+| 1. ```/glm.tpt.csv``` | Glm outputs from the first script
+| 2. ```cand_gene.txt``` | A list of candidate genes that we hypothesize are changing at greater frequency than background genes
+| 3. ``` vep_file.tsv ``` | A variant effect predictor file (VEP) containing detailed information relating SNPs to known genic loci in the D. melanogaster genome
+| 4. ```snp.gff.overlap.csv``` | A gff file providing additional genic information such as gene id
+| 5. ```/GHE.meta.csv ``` | A metadata file with information about each population, replicate, and timepoint
+| 6. ```/af_table.csv``` | The allele frequency table imputed from a previous analysis
 
 ## Usage: Include example commands and/or screenshots showing how the scripts are meant to be used and in what order. 
 
@@ -61,13 +70,24 @@ Use the simple bash script and run it through the SLURM scheduler using:
 
 ## Output: Describe the final output files.
 
-#### GLM script output
-The glm script outputs one file, the glm contrast table ``` /"glm_tpt.txt" ```
+### GLM script output
+The glm script outputs one file, the glm contrast table ```results/"glm_tpt.txt" ```
 - This is a txt file (contrasts of allele frequencies between timepoints for all populations)
 
-#### Candidate gene script output
+### Candidate gene script output
 The candidate gene script outputs multiple results files from the hypergeometric overlap test and the wilcoxon rank sum tests.
 These results files include:
-    - text files for hypergeometric overlap tests for contrasts for candidate genes and all genes
-    - text files for mean, median, and percent significant p-values from the Wilcoxon rank sum tests
+#### Hypergeometric overlap tests for contrasts for candidate genes and all genes
+| File | Description
+|---|---|
+|```rudflies_2025.phyper_allSNPs_foodCand_FDR05.txt``` | FDR corrected p-values < 0.05 hypergeometric tests food choice candidate genes
+|```rudflies_2025.phyper_allSNPs_foodCand_FDR01.txt``` | FDR corrected p-values < 0.01 hypergeometric tests food choice candidate genes
+|```rudflies_2025.phyper_missenseSNPs_foodCand_FDR05.txt``` | FDR corrected p-values < 0.05 hypergeometric tests food choice candidate, missense variants
+|```rudflies_2025.phyper_missenseSNPs_foodCand_FDR01.txt``` | FDR corrected p-values < 0.01 hypergeometric tests food choice candidate, missense variants
+#### Wilcoxon rank sum test output files: mean, median, and percent significant p-values
+| File | Description
+|---|---|
+|```rudflies_2025.glm.tpt.wilcox.p.means.txt``` | Wilcoxon rank sum tests mean p-value output per timepoint contrast
+|```rudflies_2025.glm.tpt.wilcox.p.medians.txt``` | Wilcoxon rank sum tests median p-value output per timepoint contrast
+|```rudflies_2025.glm.tpt.wilcox.p.percsig.txt``` | Wilcoxon rank sum tests total percent significant p-values per timepoint contrast
     - table output of minimum p-values for each timepoint contrast for candidate and all genes
