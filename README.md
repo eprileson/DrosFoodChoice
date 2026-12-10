@@ -23,9 +23,9 @@ in the Custom modules setting to have these packages available from the BIO589 C
 
 ## Input: The input files are located within the /scripts directory
     - Note: each of these files are a subset of the full file; they should still run correctly with the script. 
-        - I've commented out the code to run the full files to (hopefully) avoid confusion
+        
 #### The input files to run the glm test for each snp across timepoints for all populations you will need:
-1. - ```/GHE.meta.csv ```- A metadata file with information about each population, replicate, and timepoint
+1. ```/GHE.meta.csv ```- A metadata file with information about each population, replicate, and timepoint
 2. ``` /af_table.csv``` The allele frequency table imputed from a previous analysis
 3. ``` /read_depth.txt ``` Coverage information from genomic sequencing (i.e., read depth)
 
@@ -33,7 +33,9 @@ in the Custom modules setting to have these packages available from the BIO589 C
 1. ```/glm.tpt.csv``` Glm outputs from the first script
 2. ```cand_gene.txt``` A list of candidate genes that we hypothesize are changing at greater frequency than background genes
 3. ``` vep_file.tsv ```A variant effect predictor file (VEP) containing detailed information relating SNPs to known genic loci in the D. melanogaster genome
-4. ``` snp.gff.overlap.csv ``` A gff file providing additional genic information such as gene id 
+4. ``` snp.gff.overlap.csv ``` A gff file providing additional genic information such as gene id
+5. ```/GHE.meta.csv ```- A metadata file with information about each population, replicate, and timepoint
+6. ``` /af_table.csv``` The allele frequency table imputed from a previous analysis
 
 ## Usage: Include example commands and/or screenshots showing how the scripts are meant to be used and in what order. 
 
